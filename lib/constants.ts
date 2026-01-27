@@ -1,6 +1,6 @@
 import { Property } from "@/types";
 
-export const properties: Property[] = [
+export const cardsData: Property[] = [
   {
     id: 1,
     name: 'Роскошная вилла с видом на море в Пхукете',
