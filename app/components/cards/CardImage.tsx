@@ -17,7 +17,7 @@ const CardImage = ({item}: CardImageProps) => {
         <CardTitle>{item?.name ?? ''}</CardTitle>        
       </CardHeader>
       <CardFooter className="flex justify-between p-2">
-        <p className="text-green-700">{item?.area ?? 0}</p>  
+        <p className="text-green-700">м²:{item?.area ?? 0}</p>  
         <p className="text-red-600">{item?.price ?? 0}</p>
       </CardFooter>
     </Card>
