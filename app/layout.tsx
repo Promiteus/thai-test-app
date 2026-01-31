@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "./components/headers/Header";
 import MainLayout from "./layouts/MainLayout";
 
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -27,12 +28,11 @@ export default function RootLayout({
   return (
     <html lang="ru">
       <body
-        className={`flex justify-center`}
-      >
-        <MainLayout>
-          <Header />
-          {children}
-        </MainLayout>
+        className={`flex justify-center`}>       
+           <MainLayout>
+              <Header />
+              {children}
+           </MainLayout>            
       </body>
     </html>
   );

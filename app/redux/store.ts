@@ -1,11 +1,13 @@
 import { combineReducers, configureStore } from '@reduxjs/toolkit';
 import immovablesSlice from './immovablesSlice';
 
+
 const rootReducer = combineReducers({
    immovables: immovablesSlice,
 });
 
 
-export default configureStore({
+const makeStore = () => configureStore({
     reducer: rootReducer,
 });
+
