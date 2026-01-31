@@ -7,10 +7,10 @@ export interface Currency {
 }
 
 export const CURRENCIES: Currency[] = [
-  { code: 'THB', label: '🇹🇭 Тайский бат', value: 1 },
-  { code: 'USD', label: '🇺🇸 Доллар США', value: 0.0286 },
-  { code: 'EUR', label: '🇪🇺 Евро', value: 0.0263 },
-  { code: 'RUB', label: '🇷🇺 Российский рубль', value: 2.57 },
+  { code: 'THB', label: '🇹🇭  Тайский бат', value: 1 },
+  { code: 'USD', label: '🇺🇸  Доллар США', value: 0.0286 },
+  { code: 'EUR', label: '🇪🇺  Евро', value: 0.0263 },
+  { code: 'RUB', label: '🇷🇺  Российский рубль', value: 2.57 },
 ];
 
 export const getCurrencySymbol = (code: CurrencyCode): string => {

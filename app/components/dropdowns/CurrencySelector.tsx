@@ -1,24 +1,22 @@
 "use client"
 
 import { Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList } from "@/components/ui/combobox";
-import { CURRENCIES } from "@/lib/currency";
-import { Property } from "@/types";
-import { ComboboxRoot } from "@base-ui/react/combobox";
-
+import { Currency } from "@/lib/currency";
 
 
 interface CurrencySelectorProps {
-    items: Property[];
+    currencies: Currency[];
+    defaultCurrency?: Currency;
 }
 
-const CurrencySelector = ({items}: CurrencySelectorProps) => {
+const CurrencySelector = ({currencies, defaultCurrency}: CurrencySelectorProps) => {
     const onInputValueChange = (value: any, eventDetails: any) => {
        console.log(value)
     }
 
     return (
       <div className="w-48">
-       <Combobox defaultValue={CURRENCIES[0]} items={CURRENCIES} onValueChange={onInputValueChange}>
+       <Combobox defaultValue={defaultCurrency ?? currencies[0]} items={currencies} onValueChange={onInputValueChange}>
         <ComboboxInput placeholder="Выбрать валюту" />
         <ComboboxContent>
             <ComboboxEmpty>Валюты не представлены</ComboboxEmpty>
