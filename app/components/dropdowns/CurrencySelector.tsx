@@ -12,13 +12,13 @@ interface CurrencySelectorProps {
 }
 
 const CurrencySelector = ({items}: CurrencySelectorProps) => {
-    const onInputValueChange = (inputValue: string, eventDetails: ComboboxRoot.ChangeEventDetails) => {
-       console.log(inputValue)
+    const onInputValueChange = (value: any, eventDetails: any) => {
+       console.log(value)
     }
 
     return (
       <div className="flex items-center gap-2">
-       <Combobox items={CURRENCIES} onInputValueChange={onInputValueChange}>
+       <Combobox items={CURRENCIES} onValueChange={onInputValueChange}>
         <ComboboxInput placeholder="Выбрать валюту" />
         <ComboboxContent>
             <ComboboxEmpty>Валюты не представлены</ComboboxEmpty>
