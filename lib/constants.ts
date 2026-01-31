@@ -81,4 +81,11 @@ export const cardsData: Property[] = [
     area: 350,
     location: 'Пхи-Пхи, Таиланд',
   }
-]
+];
+
+export const visibleByFlag = (visible: boolean | undefined) => {
+    if (visible === undefined) {
+        return 'visible';
+    }
+    return `${visible ? 'visible': 'hidden'}`;
+}
