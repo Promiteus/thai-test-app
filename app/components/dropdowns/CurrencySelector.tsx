@@ -17,7 +17,7 @@ const CurrencySelector = ({items}: CurrencySelectorProps) => {
     }
 
     return (
-      <>
+      <div className="w-48">
        <Combobox defaultValue={CURRENCIES[0]} items={CURRENCIES} onValueChange={onInputValueChange}>
         <ComboboxInput placeholder="Выбрать валюту" />
         <ComboboxContent>
@@ -31,7 +31,7 @@ const CurrencySelector = ({items}: CurrencySelectorProps) => {
             </ComboboxList>
         </ComboboxContent>
        </Combobox>   
-      </>
+      </div>
     );
 }
 
