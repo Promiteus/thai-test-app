@@ -18,8 +18,7 @@ const CurrencySelector = ({currencies, defaultCurrency}: CurrencySelectorProps) 
     const setQueryParams = (value: Currency) => {
        const params = new URLSearchParams(searchParams.toString());
        params.set('code', value?.code); 
-       params.set('value', ( value?.value)?.toString()); 
-       params.set('label', value?.code);       
+       params.set('value', ( value?.value)?.toString());       
        router.push(`?${params.toString()}`, { scroll: false });
     }
 

@@ -23,9 +23,7 @@ export const getCurrencySymbol = (code: CurrencyCode): string => {
   }
 };
 
-export const convertPrice = (priceInTHB: number, targetCurrency: CurrencyCode): number => {
-  const currency = CURRENCIES.find(c => c.code === targetCurrency);
-  if (!currency) return priceInTHB;
-  
-  return priceInTHB * currency.value;
+export const convertPrice = (priceInTHB: number, targetCurrency: CurrencyCode, rate: number): string => {
+  const symbol = getCurrencySymbol(targetCurrency);  
+  return `${symbol} ${(priceInTHB * rate)}`;
 };

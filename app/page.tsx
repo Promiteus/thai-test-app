@@ -1,18 +1,18 @@
 import { cardsData } from "@/lib/constants";
 import CardContent from "./main/CardContent";
+import { Currency } from "@/lib/currency";
 
 
 export default async function Home({
   searchParams,
 }: {
-  searchParams: Promise<{ [key: string]: string | string[] | undefined }>
+  searchParams: Promise<Currency>
 }) {
-  const params = await searchParams
+  const params: Currency = await searchParams
 
   return (
     <div className="flex grow h-dvh md:p-6 p-3">
-      <p>{params?.code}</p>
-      <CardContent content={cardsData}/>
+      <CardContent currencyParams={params} content={cardsData}/>
     </div>
   );
 }
