@@ -1,5 +1,7 @@
 import { BuilderParamsItem } from "@/types";
 import GridLayout from "../layouts/GridLayout";
+import CardImage from "../components/cards/CardImage";
+import { Fragment } from "react/jsx-runtime";
 
 interface CardContentProps {
     content: BuilderParamsItem[];
@@ -7,10 +9,12 @@ interface CardContentProps {
 
 const CardContent = ({content}: CardContentProps) => {
     return (
-      <GridLayout className="h-full w-full">
-        <>22</>
-        <>33</>
-        <>44</>
+      <GridLayout className="w-full h-fit">
+        {content.map((item: BuilderParamsItem) => (
+            <Fragment key={item.id}>
+                <CardImage item={item}/>
+            </Fragment>
+        ))}
       </GridLayout>
     );
 }
