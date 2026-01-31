@@ -9,8 +9,6 @@ interface CardContentProps {
 }
 
 const CardContent = ({content}: CardContentProps) => {
-
-
     return (
       <GridLayout className="w-full h-fit">
         {content.map((item: BuilderParamsItem) => (

@@ -1,9 +1,7 @@
 "use client"
 
-import { setSelectedCurrency } from "@/app/redux/immovablesSlice";
 import { Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList } from "@/components/ui/combobox";
 import { Currency } from "@/lib/currency";
-import { useDispatch } from "react-redux";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 
@@ -14,20 +12,19 @@ interface CurrencySelectorProps {
 }
 
 const CurrencySelector = ({currencies, defaultCurrency}: CurrencySelectorProps) => {   
-    const dispatch = useDispatch();
     const router = useRouter();
     const searchParams = useSearchParams();
 
     const setQueryParams = (value: Currency) => {
        const params = new URLSearchParams(searchParams.toString());
-       params.set('currency', value.code); 
-       params.set('rate', ( value.value)?.toString());       
+       params.set('code', value?.code); 
+       params.set('value', ( value?.value)?.toString()); 
+       params.set('label', value?.code);       
        router.push(`?${params.toString()}`, { scroll: false });
     }
 
     const onInputValueChange = (value: Currency|any, eventDetails: any) => {
        setQueryParams(value);
-       dispatch(setSelectedCurrency(value));
     }
 
     useEffect(() => {
