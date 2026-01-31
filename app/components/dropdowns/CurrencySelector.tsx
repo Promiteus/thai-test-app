@@ -17,8 +17,8 @@ const CurrencySelector = ({items}: CurrencySelectorProps) => {
     }
 
     return (
-      <div className="flex items-center gap-2">
-       <Combobox items={CURRENCIES} onValueChange={onInputValueChange}>
+      <>
+       <Combobox defaultValue={CURRENCIES[0]} items={CURRENCIES} onValueChange={onInputValueChange}>
         <ComboboxInput placeholder="Выбрать валюту" />
         <ComboboxContent>
             <ComboboxEmpty>Валюты не представлены</ComboboxEmpty>
@@ -31,7 +31,7 @@ const CurrencySelector = ({items}: CurrencySelectorProps) => {
             </ComboboxList>
         </ComboboxContent>
        </Combobox>   
-      </div>
+      </>
     );
 }
 
