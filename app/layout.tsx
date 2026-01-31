@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "./components/headers/Header";
 import MainLayout from "./layouts/MainLayout";
+import StoreProvider from "./redux/StoreProvider";
 
 
 const geistSans = Geist({
@@ -27,12 +28,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ru">
-      <body
-        className={`flex justify-center`}>       
-           <MainLayout>
+      <body className={`flex justify-center`}>       
+        <StoreProvider>
+          <div className="flex justify-center">
+            <MainLayout>
               <Header />
               {children}
-           </MainLayout>            
+            </MainLayout>
+          </div>
+        </StoreProvider>          
       </body>
     </html>
   );
