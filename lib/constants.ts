@@ -1,6 +1,6 @@
-import { Property } from "@/types";
+import { BuilderParamsItem } from "@/types";
 
-export const cardsData: Property[] = [
+export const cardsData: BuilderParamsItem[] = [
   {
     id: 1,
     name: 'Роскошная вилла с видом на море в Пхукете',

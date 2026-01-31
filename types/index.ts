@@ -1,4 +1,4 @@
-export interface Property {
+export interface BuilderParamsItem {
     id: number;
     name: string;
     ref: string;
