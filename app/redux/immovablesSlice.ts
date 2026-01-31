@@ -1,18 +1,29 @@
-import {createSlice} from "@reduxjs/toolkit";
+// store/immovablesSlice.ts
+import { BuilderParamsItem } from "@/types";
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
+
+interface ImmovablesState {
+  immovables: BuilderParamsItem[];
+}
+
+const initialState: ImmovablesState = {
+  immovables: [],
+};
 
 export const immovablesSlice = createSlice({
-    name: 'immovables',
-    initialState: {
-        currencies: [],
+  name: 'immovables',
+  initialState,
+  reducers: {
+    setImmovables: (state, action: PayloadAction<BuilderParamsItem[]>) => {
+      state.immovables = action.payload;
     },
-    reducers: {
-        setImmovables: (state, action) => {
-           state.currencies = action.payload;
-        },
-    }
+  },
 });
 
-export const selectCurrencies = (state: any) => state.currencies;
-export const {setImmovables} = immovablesSlice.actions;
+// Селекторы
+export const selectImmovables = (state: { immovables: ImmovablesState }) => 
+  state.immovables.immovables;
+
+export const { setImmovables } = immovablesSlice.actions;
 export default immovablesSlice.reducer;
