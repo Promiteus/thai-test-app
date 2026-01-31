@@ -1,4 +1,4 @@
-import { Card, CardAction, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { BuilderParamsItem } from "@/types";
 
 interface CardImageProps {
