@@ -2,8 +2,8 @@
 
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { setClientCookie } from "@/lib/client.cookies";
 import { Currency } from "@/lib/currency";
+import { getSessionStorageData, storeSessionStorageData } from "@/lib/storage";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 
@@ -27,12 +27,13 @@ const DropDownSelector = ({currencies, defaultCurrency}: DropDownSelectorProps) 
 
     const onSelect = (data: Currency) => {
        setQueryParams(data);
-       setClientCookie(CURRENCY_VAL, JSON.stringify(data));
+       storeSessionStorageData(CURRENCY_VAL, data);
     }
 
     useEffect(() => {
-       setQueryParams(defaultCurrency);
-       setClientCookie(CURRENCY_VAL, JSON.stringify(defaultCurrency)); 
+       const data = getSessionStorageData(CURRENCY_VAL); 
+       setQueryParams(data ?? defaultCurrency);
+       storeSessionStorageData(CURRENCY_VAL, defaultCurrency);
     }, [defaultCurrency])
 
 
