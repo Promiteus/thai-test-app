@@ -1,7 +1,6 @@
-import { cardsData } from "@/lib/constants";
+import { getImmovables } from "@/lib/constants";
 import CardContent from "./main/CardContent";
 import { Currency } from "@/lib/currency";
-
 
 export default async function Home({
   searchParams,
@@ -10,9 +9,11 @@ export default async function Home({
 }) {
   const params: Currency = await searchParams
 
+  const immovables = await getImmovables();
+
   return (
     <div className="flex grow h-dvh md:p-6 p-3">
-      <CardContent currencyParams={params} content={cardsData}/>
+      <CardContent currencyParams={params} content={immovables}/>
     </div>
   );
 }
