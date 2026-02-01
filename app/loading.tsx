@@ -1,12 +1,17 @@
+import { Fragment } from "react/jsx-runtime";
+import GridLayout from "./layouts/GridLayout";
+import CardImageSkeleton from "./components/cards/skeleton/CardImageSkeleton";
+
 export default function Loading() {
+  const data: number[] = new Array(10).fill(0);
+
   return (
-    <div className="flex grow h-dvh md:p-6 p-3 w-full">
-      <div className="w-full flex items-center justify-center">
-        <div className="text-center">
-          <div className="w-12 h-12 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mx-auto"></div>
-          <p className="mt-3 text-gray-600">Загрузка...</p>
-        </div>
-      </div>
-    </div>
+    <GridLayout className="w-full h-fit p-3">
+        {data.map((item, index) => (
+            <Fragment key={index}>
+                <CardImageSkeleton/>
+            </Fragment>
+        ))}
+    </GridLayout>
   );
 }
