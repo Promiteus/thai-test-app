@@ -1,10 +1,12 @@
 "use client"
 
 import { Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList } from "@/components/ui/combobox";
+import { setClientCookie } from "@/lib/client.cookies";
 import { Currency } from "@/lib/currency";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 
+export const CURRENCY_VAL = 'CURRENCY_VAL';
 
 interface CurrencySelectorProps {
     currencies: Currency[];
@@ -24,10 +26,12 @@ const CurrencySelector = ({currencies, defaultCurrency}: CurrencySelectorProps) 
 
     const onInputValueChange = (value: Currency|any, eventDetails: any) => {
        setQueryParams(value);
+       setClientCookie(CURRENCY_VAL, JSON.stringify(value));
     }
 
     useEffect(() => {
-       setQueryParams(defaultCurrency); 
+       setQueryParams(defaultCurrency);
+       setClientCookie(CURRENCY_VAL, JSON.stringify(defaultCurrency)); 
     }, [defaultCurrency])
 
     return (
