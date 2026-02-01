@@ -7,7 +7,7 @@ interface CardImageProps {
 
 const CardImage = ({item}: CardImageProps) => {
   return (
-    <Card className="h-fit min-h-[300px] shadow-xl transition duration-0 hover:duration-150 hover:opacity-85">      
+    <Card className="h-fit min-h-80 shadow-xl transition duration-0 hover:duration-150 hover:opacity-85">      
       <img
         src={item?.ref}
         alt={item.name ?? ''}
