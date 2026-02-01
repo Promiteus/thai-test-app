@@ -25,5 +25,14 @@ export const getCurrencySymbol = (code: CurrencyCode): string => {
 
 export const convertPrice = (priceInTHB: number, targetCurrency: CurrencyCode, rate: number): string => {
   const symbol = getCurrencySymbol(targetCurrency);  
-  return `${symbol} ${(priceInTHB * rate)}`;
+  return `${symbol} ${roundPrice((priceInTHB * rate).toString())}`;
 };
+
+export function roundPrice(price: string): string {
+  const input: string = "49895,56678";
+
+  const [integerPart, decimalPart]: string[] = input.split(',');
+  const roundedDecimal: string = (parseFloat(`0.${decimalPart}`) * 100).toFixed(0).padStart(2, '0');
+
+  return`${integerPart},${roundedDecimal}`;
+}
