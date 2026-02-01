@@ -1,14 +1,15 @@
-import { Currency } from "@/lib/currency";
+import { CURRENCIES, Currency } from "@/lib/currency";
 import { getSessionStorageData, storeSessionStorageData } from "@/lib/storage";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 
 export const CURRENCY_VAL = 'CURRENCY_VAL';
 
-export function useSelectCurrency(defaultCurrency: Currency) {
+export function useSelectCurrency() {
     const router = useRouter();
     const searchParams = useSearchParams();
+    const [currency, setCurrency] = useState<Currency>();
 
     const setQueryParams = (value: Currency) => {
         const params = new URLSearchParams(searchParams.toString());
@@ -20,15 +21,19 @@ export function useSelectCurrency(defaultCurrency: Currency) {
     const onSelect = (data: Currency) => {
        setQueryParams(data);
        storeSessionStorageData(CURRENCY_VAL, data);
+       setCurrency(data)
     }
 
     useEffect(() => {
-       const data = getSessionStorageData(CURRENCY_VAL); 
-       setQueryParams(data ?? defaultCurrency);
-       storeSessionStorageData(CURRENCY_VAL, defaultCurrency);
-    }, [defaultCurrency])
+       const data = getSessionStorageData(CURRENCY_VAL) ?? CURRENCIES[0]; 
+       console.log("data", data)
+       setQueryParams(data);
+       storeSessionStorageData(CURRENCY_VAL, data);
+       setCurrency(data)
+    }, [])
 
     return {
         onSelect,
+        currency,
     }
 }

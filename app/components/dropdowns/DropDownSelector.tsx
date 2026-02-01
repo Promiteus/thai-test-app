@@ -11,11 +11,11 @@ interface DropDownSelectorProps {
 }
 
 const DropDownSelector = ({currencies, defaultCurrency}: DropDownSelectorProps) => {
-    const selectCurrency = useSelectCurrency(defaultCurrency);
+    const selectCurrency = useSelectCurrency();
     return (
      <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button className="select-none" variant="outline">{defaultCurrency?.label}</Button>
+        <Button className="select-none" variant="outline">{selectCurrency.currency?.label}</Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="select-none">
           {currencies.map((item: Currency) => (<DropdownMenuItem onClick={() => selectCurrency.onSelect(item)} key={item?.code}>{item?.label}</DropdownMenuItem>))}
