@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Тестовое приложение для компании PPA (Ассоциация Недвижимости Пхукета)  
 
-## Getting Started
+### Описание задания  
+Создать мини-приложение для отображения списка объектов недвижимости с возможностью переключения валюты.
 
-First, run the development server:
+Стек:
+Next.js 16
+TypeScript
+React
+Tailwind CSS
+Shadcn UI
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Задача.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. Страница со списком объектов.
+Необходимо реализовать страницу с 5–10 карточками недвижимости (данные можно захардкодить).
+В каждой карточке должны отображаться: название объекта, фото-placeholder, цена и площадь.
+Базовая цена должна храниться в THB (тайский бат).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+2. Переключатель валюты.
+В header необходимо разместить dropdown с выбором валюты: THB, USD, EUR, RUB.
+Выбор пользователя должен сохраняться между сессиями.
+Выбранная валюта должна корректно отображаться при SSR, без визуального мерцания.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+3. Компонент отображения цены.
+Компонент должен принимать сумму в THB.
+Цена должна отображаться в выбранной пользователем валюте.
+Необходимо корректное форматирование чисел и символов валют.
 
-## Learn More
+4. Курсы валют (статичные).
+THB — 1
+USD — 0.0286
+EUR — 0.0263
+RUB — 2.57
 
-To learn more about Next.js, take a look at the following resources:
+Технические требования.
+Использовать Next.js App Router.
+TypeScript в strict mode.
+Tailwind CSS и Shadcn UI.
+Код писать на английском языке.
+UI-тексты — на русском языке.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Что необходимо предоставить.
+Ссылку на GitHub-репозиторий с выполненным заданием.
+README-файл с инструкцией по запуску проекта.  
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Запуск в режиме разработки  
+ Запуск dev сервера  
+```npm run dev ```   
+ или  
+```yarn dev ```  
+ или  
+```pnpm dev ```   
 
-## Deploy on Vercel
+### Приложение будет доступно по адресу:
+### http://localhost:3000  
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Сборка для продакшена  
+ Сборка проекта  
+```npm run build```  
+ или  
+```yarn build```  
+ или  
+```pnpm build```  
