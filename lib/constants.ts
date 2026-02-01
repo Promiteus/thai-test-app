@@ -29,7 +29,7 @@ export const cardsData: BuilderParamsItem[] = [
   {
     id: 4,
     name: 'Традиционный тайский дом в Чиангмае',
-    ref: 'https://i.ytimg.com/vi/6TfRw5AN__4/maxresdefault.jpg',
+    ref: 'https://avatars.mds.yandex.net/i?id=99679359f07c3eb48e0a1bd441cf2a38_l-16784788-images-thumbs&n=13',
     price: '4500000', // 4.5 млн THB
     area: 200,
     location: 'Чиангмай, Таиланд',
