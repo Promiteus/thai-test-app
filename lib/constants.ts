@@ -95,6 +95,6 @@ export const getImmovables = (): Promise<BuilderParamsItem[]> => {
   return new Promise<BuilderParamsItem[]>((resolve, reject) => {
     setTimeout(() => {
       resolve(cardsData); 
-    }, 1000);
+    }, 100);
   });
 };

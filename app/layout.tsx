@@ -30,7 +30,7 @@ export default function RootLayout({
     <html lang="ru">
       <body className={`flex justify-center`}>       
         <StoreProvider>
-          <div className="flex justify-center">
+          <div className="flex justify-center w-full">
             <MainLayout>
               <Header />
               {children}

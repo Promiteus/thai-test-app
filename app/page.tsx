@@ -14,11 +14,9 @@ export default async function Home({
   ]);
 
 
-  return (
-    <>
-     <div className="flex grow h-dvh md:p-6 p-3 w-full">      
-          <CardContent currencyParams={params} content={immovables}/>           
-    </div>
-    </>
+  return ( 
+     <div className="flex grow h-dvh md:p-6 p-3 w-full">
+         <CardContent currencyParams={params} content={immovables}/>                
+     </div>    
   );
 }
